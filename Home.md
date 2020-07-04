@@ -6,26 +6,63 @@ It's main goals are
 * Transparent set up of infrastructure components required by platform applications
 * Mediation across different implementations of the platform cluster.
 
-# Installation
-Ferris-cli can be installed using pip
-
-```shell
-pip install ferris-cli
-```
 # Dependencies
 
 * Consul : For configuration Storage
 * Kafka Cluster: For logging and event transport
 * Graphyte: For metrics storage
 
-# Set Up
-Please set up the following key and values in your consul host.
+# Installation
+Ferris-cli can be installed using pip
 
-```json
-
-
+```shell
+pip install ferris-cli
 ```
 
+
+# Set Up
+The Ferris/cli lib utilises Consul for configuration management. Prior to using the platform the following key is required to be set up in the Consul Host.
+
+Please set up the following key and values in your consul host.
+
+```
+{"KAFKA_BOOTSTRAP_SERVER": "broker",
+"KAFKA_PORT": "29092",
+"GRAPHYTE_SERVER": "graphite",
+}
+```
+
+Before starting the application set the environ vairables
+* CONSUL_HOST
+* CONSUL_PORT
+
+# How Set Up works
+The Ferris-Cli retrieves the configuration of the cluster environment from Consul. Therefore on launching the application the ferris-cli retrieves the Key in Consul 'ferris.cluster.environment' to retrieve the cluster settings.
+
+# Sample Code of Provided APIs
+
+```python
+from ferris_cli.ferris_cli import MetricMessage
+from ferris_cli.ferris_cli import MetricsAPI
+from ferris_cli.ferris_cli import ApplicationConfigurator
+from datetime import datetime
+
+# Get a config from consul
+configs = ApplicationConfigurator().get('ferris.apps.dataloader.minio-adapter')
+print(configs)
+
+# Set up logging
+
+logger = logging.getLogger('kafka_logging')
+kh = FerrisKafkaLoggingHandler("pylog")
+kh.setLevel(logging.INFO)
+self.logger.addHandler(kh)
+
+# Create and send a MetricMessage
+mm = MetricMessage('some_metric',28)
+print(mm.toJSON())
+mapi = MetricsAPI().send(mm)
+```
 
 
 
