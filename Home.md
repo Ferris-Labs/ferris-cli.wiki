@@ -52,17 +52,28 @@ configs = ApplicationConfigurator().get('ferris.apps.dataloader.minio-adapter')
 print(configs)
 
 # Set up logging
-
 logger = logging.getLogger('kafka_logging')
 kh = FerrisKafkaLoggingHandler("pylog")
 kh.setLevel(logging.INFO)
-self.logger.addHandler(kh)
+self.logger.addHandler(kh
+logger.info('my log message')
 
 # Create and send a MetricMessage
 mm = MetricMessage('some_metric',28)
 print(mm.toJSON())
 mapi = MetricsAPI().send(mm)
 ```
+
+Configuration API
+When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed.
+
+Logging API
+Logging is by default sent to the 'pylog' Kafka topic. The cli also enforces JSON logging. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments. 
+
+Metrics API
+The metrics that are sent through the CLI are stored within the Ferris Platform Graphite Server. The metrics are stored under the 'ai.ferris' path on Graphyte. From here they may be retriived for dash-boarding using the standard Graphyte APIs.
+
+ 
 
 
 
