@@ -71,7 +71,7 @@ Logging API
 Logging is by default sent to the 'pylog' Kafka topic. The cli also enforces JSON logging. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments. 
 
 Metrics API
-The metrics that are sent through the CLI are stored within the Ferris Platform Graphite Server. The metrics are stored under the 'ai.ferris' path on Graphyte. From here they may be retriived for dash-boarding using the standard Graphyte APIs.
+The metrics that are sent through the CLI are stored within the Ferris Platform Graphite Server. The metrics are stored under the 'ai.ferris' path on Graphyte. From here they may be retrieved for dash-boarding using the standard Graphyte APIs.
 
  
 
