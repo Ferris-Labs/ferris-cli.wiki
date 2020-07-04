@@ -45,7 +45,13 @@ The Ferris-Cli retrieves the configuration of the cluster environment from Consu
 from ferris_cli.ferris_cli import MetricMessage
 from ferris_cli.ferris_cli import MetricsAPI
 from ferris_cli.ferris_cli import ApplicationConfigurator
+from ferris_cli.ferris_cli import CloudEventsAPI
+
 from datetime import datetime
+from cloudevents.sdk.event import v03
+import json
+import uuid
+
 
 # Get a config from consul
 configs = ApplicationConfigurator().get('ferris.apps.dataloader.minio-adapter')
@@ -62,16 +68,38 @@ logger.info('my log message')
 mm = MetricMessage('some_metric',28)
 print(mm.toJSON())
 mapi = MetricsAPI().send(mm)
+
+# CloudEvents API
+
+event = (
+    v03.Event()
+    .SetContentType("application/json")
+    .SetData('{"name":"john"}')
+    .SetEventID(uuid.uuid1().hex)
+    .SetSource("from-galaxy-far-far-away")
+    .SetEventTime("tomorrow")
+    .SetEventType("cloudevent.greet.you")
+)
+
+print(json.dumps(event.Properties()))
+print (event.Properties()['source'])
+CloudEventsAPI().send(event)
+
 ```
 
-Configuration API
+# Configuration API
 When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed.
 
-Logging API
+# Logging API
 Logging is by default sent to the 'pylog' Kafka topic. The cli also enforces JSON logging. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments. 
 
-Metrics API
+# Metrics API
 The metrics that are sent through the CLI are stored within the Ferris Platform Graphite Server. The metrics are stored under the 'ai.ferris' path on Graphyte. From here they may be retrieved for dash-boarding using the standard Graphyte APIs.
+
+# CloudEvents API
+The CLoudEvents API send CloudEvents to the 'ferris.cloudevents' topic of the platform's Kafka cluster.
+
+
 
  
 
