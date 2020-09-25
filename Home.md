@@ -25,16 +25,26 @@ The Ferris/cli lib utilises Consul for configuration management. Prior to using 
 
 Please set up the following key and values in your consul host.
 
+Key Path: ferris.env
+
 ```
-{"KAFKA_BOOTSTRAP_SERVER": "broker",
-"KAFKA_PORT": "29092",
-"GRAPHYTE_SERVER": "graphite",
+{
+"KAFKA_BOOTSTRAP_SERVER": "kafka-server.example.com",
+"KAFKA_PORT": "9092",
+"HIVE_SERVER": "hiveserver.example.com",
+"HIVE_PORT": "9000",
+"HIVE_USERNAME": "s_DPR-ferris",
+"ELASTICSEARCH_SERVER": "http://elasticsearch:9200",
+"MINIO_HOST": "minio-server.example.com",
+"MINIO_PORT": "8230",
+"MINIO_ACCESS_KEY": "minio"
 }
 ```
 
 Before starting the application set the environ variables
 * CONSUL_HOST
 * CONSUL_PORT
+These can be set in the docker-compose template or the kubernetes deployment template.
 
 # How Set Up works
 The Ferris-Cli retrieves the configuration of the cluster environment from Consul. Therefore on launching the application the ferris-cli retrieves the Key in Consul 'ferris.cluster.environment' to retrieve the cluster settings.
@@ -43,13 +53,13 @@ The Ferris-Cli retrieves the configuration of the cluster environment from Consu
 When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed.
 
 # Logging API
-Logging is by default sent to the 'pylog' Kafka topic. The cli also enforces JSON logging. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments. 
+Logging is by default sent to the 'ferris.events' Kafka topic. The platform uses the Logstash JSON logging format. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments for long term storage and Elasticsearch for short term storage. 
 
 # Metrics API
-The metrics that are sent through the CLI are stored within the Ferris Platform Graphite Server. The metrics are stored under the 'ai.ferris' path on Graphyte. From here they may be retrieved for dash-boarding using the standard Graphyte APIs.
+The metrics that are sent through the CLI are stored within the Ferris Platform ElasticsearchServer. 
 
 # CloudEvents API
-The CLoudEvents API send CloudEvents to the 'ferris.cloudevents' topic of the platform's Kafka cluster.
+The CLoudEvents API send CloudEvents to the 'ferris.events' topic of the platform's Kafka cluster.
 
 # Sample Code of Provided APIs
 
@@ -70,10 +80,12 @@ configs = ApplicationConfigurator().get('ferris.apps.dataloader.minio-adapter')
 print(configs)
 
 # Set up logging
-logger = logging.getLogger('kafka_logging')
-kh = FerrisKafkaLoggingHandler("pylog")
+app.logger = logging.getLogger(os.environ['APP_NAME'])
+kh = FerrisKafkaLoggingHandler()
 kh.setLevel(logging.INFO)
-self.logger.addHandler(kh
+formatter = LogstashFormatterV1()
+kh.setFormatter(formatter)
+app.logger.addHandler(kh) 
 logger.info('my log message')
 
 # Create and send a MetricMessage
@@ -88,9 +100,8 @@ event = (
     .SetContentType("application/json")
     .SetData('{"name":"john"}')
     .SetEventID(uuid.uuid1().hex)
-    .SetSource("from-galaxy-far-far-away")
-    .SetEventTime("tomorrow")
-    .SetEventType("cloudevent.greet.you")
+    .SetSource(os.environ['APP_NAME'])
+    .SetEventType("ferris.dataloader.file_loaded_to_hdfs")
 )
 
 print(json.dumps(event.Properties()))
