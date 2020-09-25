@@ -27,7 +27,7 @@ Please set up the following key and values in your consul host.
 
 Key Path: ferris.env
 
-```
+```json
 {
 "KAFKA_BOOTSTRAP_SERVER": "kafka-server.example.com",
 "KAFKA_PORT": "9092",
@@ -122,7 +122,7 @@ cca.send(event)
 # Sample Code Execution Timing and Metrics Capture
 
 
-```
+```python
 from ferris_cli.ferris_cli import ExecutionTime
 from ferris_cli.ferris_cli import MetricMessage
 from ferris_cli.ferris_cli import MetricsAPI
