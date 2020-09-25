@@ -62,7 +62,7 @@ When a configuration key is retrieved the Ferris-Cli picks up the configuration 
 Logging is by default sent to the 'ferris.events' Kafka topic. The platform uses the Logstash JSON logging format. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments for long term storage and Elasticsearch for short term storage. 
 
 # Metrics API
-The metrics that are sent through the CLI are stored within the Ferris Platform ElasticsearchServer. 
+The metrics that are sent through the CLI are stored within the Ferris Platform ElasticsearchServer. The cli implements an annotation based approach to tagging functions whose performance need to be tracked.
 
 # CloudEvents API
 The CLoudEvents API send CloudEvents to the 'ferris.events' topic of the platform's Kafka cluster.
