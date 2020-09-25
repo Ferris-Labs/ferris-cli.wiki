@@ -41,16 +41,16 @@ Key Path: ferris.env
 }
 ```
 
-Before starting the application set the environ variables
+Before starting the application set the following environment variables
 * CONSUL_HOST
 * CONSUL_PORT
 These can be set in the docker-compose template or the kubernetes deployment template.
 
 # How Set Up works
-The Ferris-Cli retrieves the configuration of the cluster environment from Consul. Therefore on launching the application the ferris-cli retrieves the Key in Consul 'ferris.cluster.environment' to retrieve the cluster settings.
+The Ferris-Cli retrieves the configuration of the cluster environment from Consul. Therefore on launching the application the ferris-cli retrieves the Key in Consul 'ferris.env' to retrieve the cluster settings.
 
 # Configuration API
-When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed.
+When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed. Configuration key naming is not enforced. Normally applications maintain only the application specific settings within an application owned key. Environment settings referring platform infrastructure should be placed in the 'ferris.env' key.
 
 # Logging API
 Logging is by default sent to the 'ferris.events' Kafka topic. The platform uses the Logstash JSON logging format. The logs are separately (not by the CLI) also loaded into HDFS/Hive in most environments for long term storage and Elasticsearch for short term storage. 
