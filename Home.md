@@ -10,7 +10,7 @@ It's main goals are
 
 * Consul : For configuration Storage
 * Kafka Cluster: For logging and event transport
-* Graphyte: For metrics storage
+* Elasticsearch: For metrics storage
 
 # Installation
 Ferris-cli can be installed using pip
@@ -48,6 +48,12 @@ These can be set in the docker-compose template or the kubernetes deployment tem
 
 # How Set Up works
 The Ferris-Cli retrieves the configuration of the cluster environment from Consul. Therefore on launching the application the ferris-cli retrieves the Key in Consul 'ferris.env' to retrieve the cluster settings.
+
+# Kafka Topics
+The following Kafka Topics are used by the ferris-cli.
+* ferris.events
+* ferris.logs
+* ferris.metrics
 
 # Configuration API
 When a configuration key is retrieved the Ferris-Cli picks up the configuration from Consul. The consul library is deployed by the Ferris-Cli when it is installed. Configuration key naming is not enforced. Normally applications maintain only the application specific settings within an application owned key. Environment settings referring platform infrastructure should be placed in the 'ferris.env' key.
