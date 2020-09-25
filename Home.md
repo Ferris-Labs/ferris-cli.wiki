@@ -95,18 +95,20 @@ mapi = MetricsAPI().send(mm)
 
 # CloudEvents API
 
+data = {"schema": schema_name }
 event = (
-    v03.Event()
-    .SetContentType("application/json")
-    .SetData('{"name":"john"}')
-    .SetEventID(uuid.uuid1().hex)
-    .SetSource(os.environ['APP_NAME'])
-    .SetEventType("ferris.dataloader.file_loaded_to_hdfs")
-)
+        v03.Event()
+        .SetContentType("application/json")
+        .SetData(json.dumps(data))
+        .SetEventID(uuid.uuid1().hex)
+        .SetSource(os.environ['APP_NAME'])
+        .SetEventTime("tomorrow")
+        .SetEventType("ferris.dataloader.data_loaded_to_raw_zone")
+    )
 
 print(json.dumps(event.Properties()))
-print (event.Properties()['source'])
-CloudEventsAPI().send(event)
+cca = CloudEventsAPI()
+cca.send(event)
 
 ```
 
