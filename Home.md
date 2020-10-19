@@ -67,6 +67,10 @@ The metrics that are sent through the CLI are stored within the Ferris Platform 
 # CloudEvents API
 The CLoudEvents API send CloudEvents to the 'ferris.events' topic of the platform's Kafka cluster.
 
+
+# Notifications API
+The Notifications API sends JSON formatted notifications to the 'ferris.notifications' topic of the platform's Kafka cluster. From here the messages are forwarded by the Notifications adapter to the platform specific outbound channels based on the message subject and address configurations.
+
 # Sample Code of Provided APIs
 
 ```python
@@ -74,6 +78,8 @@ from ferris_cli.ferris_cli import MetricMessage
 from ferris_cli.ferris_cli import MetricsAPI
 from ferris_cli.ferris_cli import ApplicationConfigurator
 from ferris_cli.ferris_cli import CloudEventsAPI
+from ferris_cli.ferris_cli import Notification
+from ferris_cli.ferris_cli import NotificationsAPI
 
 from datetime import datetime
 from cloudevents.sdk.event import v03
@@ -98,6 +104,12 @@ logger.info('my log message')
 mm = MetricMessage('some_metric',28)
 print(mm.toJSON())
 mapi = MetricsAPI().send(mm)
+
+
+# Create and send a NotificationMessage
+notification = Notification('from@example.com', 'to@example.com','the subject', 'the message')
+print(notification.toJSON())
+napi = NotificationsAPI().send(notification)
 
 # CloudEvents API
 
