@@ -19,8 +19,22 @@ Each metric message is sent to Kafka in a JSON Format and consists of the follow
 * metric_value: The metric value is an integer value. 
 * update_time : The update timestamp is injected by the ferris cli library. 
 
+
+
 ## Metrics Flow within Data Platform
 When an application emits a metric message within the Data Platform utilizing the ferris-cli library or directly( formatted as a JSON Formatted message) it is sent to the ferris.metrics Kafka Topic. 
+
+Applications written in other languages or which do not use the ferris-cli API may send metrics to be aggregated by sending a JSON message such as the following to the Kafka topic ferris.metrics.
+
+
+```json
+{
+'metric_key': 'some_metric',
+'metric_value': 28, 
+'update_time': '2020-10-24T12:42:11Z'
+}
+
+```
 
 The metrics are then routed by the 'Elasticsearch Metrics Sink' and stored within the 'ferris-metrics' index in Elasticsearch for medium term storage (limit around 100M Metrics). Elasticsearch serves as the primary source for metrics retrieval for reporting and dashboarding. This design decision is based on the fast response times Elasticsearch provides.
 
