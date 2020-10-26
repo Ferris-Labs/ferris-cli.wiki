@@ -29,11 +29,10 @@ Applications written in other languages or which do not use the ferris-cli API m
 
 ```json
 {
-'metric_key': 'some_metric',
-'metric_value': 28, 
-'update_time': '2020-10-24T12:42:11Z'
+   "metric_key":"dataplatform.jupyter.users",
+   "metric_value":28,
+   "update_time":"2020-10-24T12:42:11Z"
 }
-
 ```
 
 The metrics are then routed by the 'Elasticsearch Metrics Sink' and stored within the 'ferris-metrics' index in Elasticsearch for medium term storage (limit around 100M Metrics). Elasticsearch serves as the primary source for metrics retrieval for reporting and dashboarding. This design decision is based on the fast response times Elasticsearch provides.
