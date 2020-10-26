@@ -22,7 +22,7 @@ Each metric message is sent to Kafka in a JSON Format and consists of the follow
 ## Metrics Flow within Data Platform
 When an application emits a metric message within the Data Platform utilizing the ferris-cli library or directly( formatted as a JSON Formatted message) it is sent to the ferris.metrics Kafka Topic. 
 
-The metrics are then routed by the 'Elasticsearch Metrics Sink' and stored within the 'ferris-metrics' index in Elasticsearch for medium term storage (limit around 100M Metrics). Elasticsearch serves as the primary source for metrics retrieval for reporting and dashboarding. Tis design decision is based on the fast response times Elasticsearch provides.
+The metrics are then routed by the 'Elasticsearch Metrics Sink' and stored within the 'ferris-metrics' index in Elasticsearch for medium term storage (limit around 100M Metrics). Elasticsearch serves as the primary source for metrics retrieval for reporting and dashboarding. This design decision is based on the fast response times Elasticsearch provides.
 
 Metrics are also routed to a HDFS and subsequently Hive for long term storage.
 
@@ -40,6 +40,12 @@ The metrics retrieval API requires the following parameters to extract either a 
 
 ## Defining metrics namespaces
 Defining metrics namespaces are critical in order to provide a manageable and easy to query metrics data set. 
+
+Some examples are provided below
+
+* dpr.minio.* : For metrics around minio
+* dpr.hive.record_counts.cur_zone.table_name
+
 
 
 
