@@ -8,7 +8,7 @@ from ferris_cli.ferris_cli import MetricsAPI
 
 
 # Create and send a MetricMessage
-mm = MetricMessage('some_metric',28)
+mm = MetricMessage('dataplatform.jupyter.users',28)
 print(mm.toJSON())
 mapi = MetricsAPI().send(mm)
 ```
